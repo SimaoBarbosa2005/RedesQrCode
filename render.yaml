@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: redes-login
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: SUPABASE_URL
+        scope: run
+      - key: SUPABASE_ANON_KEY
+        scope: run
