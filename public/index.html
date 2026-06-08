@@ -5,286 +5,380 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Educational Example - Sign In Interface</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: #f8f9fa;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: #f8f9fa;
+        color: #202124;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
 
-            font-size: 20px;
+    .container {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+        width: 1400px;
+        height: 470px;
+        padding: 28px 35px 44px 35px;
+        display: flex;
+        gap: 80px;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .left-side {
+        flex: 0.75;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 0;
+    }
+
+    .right-side {
+        flex: 1.45;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+    }
+
+    .google-logo {
+        width: 60px;
+        height: 60px;
+        margin-left: 18px;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        object-fit: contain;
+    }
+
+    h1 {
+        font-size: 60px;
+        font-weight: 500;
+        color: #202124;
+        margin-left: 18px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+        font-size: 24px;
+        margin-left: 18px;
+        color: #5f6368;
+    }
+
+    #authForm {
+        width: 620px;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        margin-left: auto;
+    }
+
+    .form-group {
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        height: 70px;
+        padding: 0 18px;
+        border: 1px solid #747775;
+        border-radius: 4px;
+        font-size: 20px;
+        font-family: inherit;
+        color: #202124;
+        background: transparent;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder {
+        color: #5f6368;
+        opacity: 1;
+    }
+
+    input[type="text"]:hover,
+    input[type="email"]:hover,
+    input[type="password"]:hover {
+        border-color: #bdc1c6;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+        border: 2px solid #1f71ea;
+        padding: 0 17px;
+        box-shadow: 0 1px 1px rgba(31, 113, 234, 0.15);
+    }
+
+    label {
+        display: block;
+        font-size: 14px;
+        color: #202124;
+        margin-bottom: 6px;
+        font-weight: 500;
+    }
+
+    .link {
+        color: #1f71ea;
+        text-decoration: none;
+        font-size: 14px;
+        margin-top: 8px;
+        display: inline-block;
+    }
+
+    .link:hover {
+        text-decoration: underline;
+    }
+
+    .info-text {
+        font-size: 13px;
+        color: #5f6368;
+        margin-top: 16px;
+        line-height: 1.5;
+    }
+
+    .email-help {
+        margin-top: 0;
+        font-family: inherit;
+        width: 100%;
+    }
+
+    .email-help a,
+    .email-help a:visited {
+        color: #1f71ea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .email-help a:hover {
+        text-decoration: underline;
+    }
+
+    .forgot-email {
+        display: inline-block;
+        font-size: 17px;
+        margin-top: 0;
+        margin-bottom: 58px;
+    }
+
+    .email-help p {
+        font-size: 18px;
+        line-height: 1.45;
+        color: #202124;
+        max-width: 620px;
+    }
+
+    .email-help p a {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .button-group {
+        width: 620px;
+        max-width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+        position: absolute;
+        bottom: 5px;
+        right: 25px;
+    }
+
+    .button-group > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    button {
+        padding: 14px 32px;
+        font-size: 20px;
+        font-weight: 500;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+    }
+
+    .btn-create {
+        background: transparent;
+        border: none;
+        color: #1f71ea;
+        font-size: 20px;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 14px 10px;
+        border-radius: 30px;
+        font-family: inherit;
+    }
+
+    .btn-create:hover {
+        background: rgba(31, 113, 234, 0.08);
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #1f71ea;
+        border: 1px solid #dadce0;
+    }
+
+    .btn-secondary:hover {
+        background: #f8f9fa;
+        border-color: #1f71ea;
+    }
+
+    .btn-primary {
+        background: #1f71ea;
+        color: white;
+        min-width: 110px;
+    }
+
+    .btn-primary:hover {
+        background: #1765cc;
+        box-shadow: 0 1px 1px rgba(31, 113, 234, 0.3), 0 1px 3px rgba(31, 113, 234, 0.12);
+    }
+
+    .btn-primary:active {
+        background: #1558b0;
+    }
+
+    .btn-primary:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+
+    .footer {
+        width: 1400px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+        padding: 0 10px;
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 28px;
+        font-size: 18px;
+    }
+
+    .footer a {
+        color: #70757a;
+        text-decoration: none;
+    }
+
+    .footer a:hover {
+        color: #202124;
+        text-decoration: underline;
+    }
+
+    select {
+        background: #f8f9fa;
+        border: none;
+        color: #70757a;
+        font-size: 18px;
+        cursor: pointer;
+        padding: 6px 0;
+        font-family: inherit;
+    }
+
+    select:focus {
+        outline: none;
+    }
+
+    select:hover {
+        color: #202124;
+    }
+
+    @media (max-width: 1200px) {
+        .container,
+        .footer {
+            width: 95vw;
         }
 
         .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-            padding: 30px 20px 48px 25px;
-
-            /* AUMENTAR O RETÂNGULO */
-            width: 1500px;
-            height: 500px;
-
-            display: flex;
-            gap: 30px;
-            margin-bottom: 20px;
+            gap: 50px;
         }
+    }
 
-        .btn-create {
-            background: transparent;
-            border: none;
-            color: #1f71ea;
-            font-size: 20px;
-            font-weight: 500;
-            cursor: pointer;
-            padding: 14px 10px;
-            border-radius: 30px;
-            font-family: inherit;
-        }
-
-        .btn-create:hover {
-            background: rgba(31, 113, 234, 0.08);
-        }
-
-        select {
-            background: #f8f9fa; 
-            border: none;       
-            color: #70757a;
-            font-size: 12px;
-            cursor: pointer;
-            padding: 6px 10px;
-            border-radius: 4px;
-            font-family: inherit;
-        }
-
-        select:hover {
-            background: #f8f9fa;
-            color: #202124;
-            border: none;
-        }
-
-        .left-side {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
+    @media (max-width: 800px) {
+        body {
+            padding: 0;
             justify-content: flex-start;
-            padding-top: 0;
+            background: #ffffff;
         }
 
-        .right-side {
-            flex: 1;
-            display: flex;
+        .container {
+            width: 100%;
+            height: auto;
+            min-height: 100vh;
+            border-radius: 0;
+            box-shadow: none;
             flex-direction: column;
-            justify-content: center;
-
-            position: relative;
+            gap: 40px;
+            padding: 32px 28px;
         }
 
-        .logo {
-            font-size: 32px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo-text {
-            font-weight: 400;
-            color: #1f2937;
-            font-size: 24px;
-            font-family: 'Google Sans', Roboto, sans-serif;
-        }
-
-        h1 {
-            font-size: 60px;
-            font-weight: 500;
-            color: #202124;
-            margin-bottom: 20px;
-            margin-left: 18px;
-            margin-top: 10px;
-            letter-spacing: -0.5px;
-        }
-
-        .google-logo {
-            width: 60px;
-            height: 60px;
-            margin-left: 18px;
-            margin-bottom: 30px;
-            margin-top: 20px;
-            object-fit: contain;
-        }
-
-        .subtitle {
-            font-size: 24px;
-            margin-left: 18px;
-            color: #5f6368;
-            margin-bottom: 0;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
+        .left-side,
+        .right-side {
+            flex: unset;
+            width: 100%;
         }
 
         #authForm {
-            display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            color: #202124;
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #dadce0;
-            border-radius: 4px;
-            font-size: 15px;
-            transition: border-color 0.2s;
-            font-family: inherit;
+            margin-left: 0;
         }
 
-        input[type="text"]:hover,
-        input[type="email"]:hover,
-        input[type="password"]:hover {
-            border-color: #bdc1c6;
+        .google-logo {
+            margin-left: 0;
+            margin-bottom: 30px;
         }
 
-        input[type="text"]:focus,
-        input[type="email"]:focus,
-        input[type="password"]:focus {
-            outline: none;
-            border-color: #1f71ea;
-            box-shadow: 0 1px 1px rgba(31, 113, 234, 0.15), inset 0 1px 2px rgba(31, 113, 234, 0.05);
+        h1 {
+            margin-left: 0;
+            font-size: 44px;
         }
 
-        .link {
-            color: #1f71ea;
-            text-decoration: none;
-            font-size: 14px;
-            margin-top: 8px;
-            display: inline-block;
+        .subtitle {
+            margin-left: 0;
+            font-size: 20px;
         }
 
-        .link:hover {
-            text-decoration: underline;
-        }
-
-        .info-text {
-            font-size: 13px;
-            color: #5f6368;
-            margin-top: 16px;
-            line-height: 1.5;
+        .email-help p {
+            max-width: 100%;
         }
 
         .button-group {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 16px;
-
-            position: absolute;
-            bottom: 5px;
-            right: 25px;
-        }
-
-        button {
-            padding: 14px 32px;
-            font-size: 20px;
-            font-weight: 500;
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-
-        .btn-secondary {
-            background: white;
-            color: #1f71ea;
-            border: 1px solid #dadce0;
-        }
-
-        .btn-secondary:hover {
-            background: #f8f9fa;
-            border-color: #1f71ea;
-        }
-
-        .btn-primary {
-            background: #1f71ea;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #1765cc;
-            box-shadow: 0 1px 1px rgba(31, 113, 234, 0.3), 0 1px 3px rgba(31, 113, 234, 0.12);
-        }
-
-        .btn-primary:active {
-            background: #1558b0;
+            width: 100%;
+            position: static;
+            margin-top: 40px;
         }
 
         .footer {
-            width: 1500px;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            margin-top: 8px;
-            padding: 0 10px;
+            display: none;
         }
-
-        .footer-links {
-            display: flex;
-            gap: 28px;
-            font-size: 18px;
-        }
-
-        .footer a {
-            color: #70757a;
-            text-decoration: none;
-        }
-
-        .footer a:hover {
-            color: #202124;
-            text-decoration: underline;
-        }
-
-        select {
-            background: #f8f9fa;
-            border: none;
-            color: #70757a;
-            font-size: 18px;
-            cursor: pointer;
-            padding: 6px 0;
-            font-family: inherit;
-        }
-
-        select:focus {
-            outline: none;
-        }
-
-        select:hover {
-            color: #202124;
-            border-color: #bdc1c6;
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
     <div class="container">
@@ -298,6 +392,15 @@
             <form id="authForm">
                 <div class="form-group" id="emailSection">
                     <input type="email" id="email" placeholder="Email or phone" required>
+                </div>
+
+                <div class="email-help" id="emailHelp">
+                    <a href="#" class="forgot-email">Forgot your email?</a>
+
+                    <p>
+                        This computer is not yours? Use an incognito window to
+                        sign in. <a href="#">Learn how to use guest mode</a>
+                    </p>
                 </div>
 
                 <div class="form-group" id="passwordSection" style="display: none;">

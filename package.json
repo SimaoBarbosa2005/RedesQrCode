@@ -15,5 +15,17 @@
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SimaoBarbosa2005/RedesQrCode.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SimaoBarbosa2005/RedesQrCode/issues"
+  },
+  "homepage": "https://github.com/SimaoBarbosa2005/RedesQrCode#readme"
 }
