@@ -2,111 +2,266 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<title>Quiz de Redes</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz de Redes de Computadores</title>
 <style>
-body {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
     font-family: Arial, sans-serif;
     background: #f2f2f2;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-}
+    min-height: 100vh;
+    padding: 20px;
+  }
 
-.container {
+  .container {
     background: white;
-    padding: 30px;
+    padding: 32px;
     border-radius: 12px;
-    width: 500px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
 
-h2 {
-    font-size: 18px;
-    margin-top: 20px;
-}
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 24px;
+  }
 
-button {
-    margin: 5px 5px 5px 0;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 6px;
+  .divider {
+    height: 1px;
+    background: #e8e8e8;
+    margin: 20px 0;
+  }
+
+  .question-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 12px;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: 1.5px solid #d0d0d0;
+    background: white;
+    color: #333;
+    font-size: 14px;
     cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .opt-btn:hover {
+    background: #f5f5f5;
+    border-color: #aaa;
+  }
+
+  .opt-btn.selected {
+    background: #e8f0fe;
+    border-color: #1f71ea;
+    color: #1a5cc4;
+    font-weight: 600;
+  }
+
+  .nota-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nota-wrap span.lim {
+    font-size: 13px;
+    color: #888;
+    min-width: 14px;
+  }
+
+  input[type=range] {
+    flex: 1;
+    accent-color: #1f71ea;
+    height: 4px;
+    cursor: pointer;
+  }
+
+  .nota-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    min-width: 40px;
+    text-align: center;
+  }
+
+  .nota-stars {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #f5a623;
+    margin-top: 8px;
+  }
+
+  .submit-btn {
+    margin-top: 4px;
+    padding: 11px 28px;
+    border-radius: 8px;
+    border: none;
     background: #1f71ea;
     color: white;
-}
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
 
-button:hover {
+  .submit-btn:hover {
     background: #1558b0;
-}
+  }
 
-input {
-    padding: 8px;
-    width: 100%;
-    margin-top: 5px;
-    font-size: 16px;
-}
-.result {
-    margin-top: 20px;
-    padding: 10px;
+  .result-card {
+    display: none;
+    margin-top: 24px;
     background: #f8f9fa;
-    border-radius: 8px;
-}
+    border-radius: 10px;
+    padding: 16px 20px;
+    border: 1px solid #e0e0e0;
+  }
+
+  .result-card.visible {
+    display: block;
+  }
+
+  .result-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 12px;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #ebebeb;
+    font-size: 14px;
+  }
+
+  .result-row:last-child {
+    border-bottom: none;
+  }
+
+  .result-label {
+    color: #666;
+  }
+
+  .result-val {
+    font-weight: 600;
+    color: #111;
+  }
 </style>
 </head>
-
 <body>
 
 <div class="container">
-    <h1>Quiz - Redes de Computadores</h1>
+  <h1>Quiz — Redes de Computadores</h1>
 
-    <!-- Pergunta 1 -->
-    <h2>1. Gostam da disciplina de Redes?</h2>
-    <button onclick="resposta1('Sim')">Sim</button>
-    <button onclick="resposta1('Não')">Não</button>
+  <!-- Pergunta 1 -->
+  <div>
+    <p class="question-label">1. Gostam da disciplina de Redes?</p>
+    <div class="btn-group" id="q1-group">
+      <button class="opt-btn" onclick="selBtn('gosta', 'Sim', 'q1-group', this)">Sim</button>
+      <button class="opt-btn" onclick="selBtn('gosta', 'Não', 'q1-group', this)">Não</button>
+    </div>
+  </div>
 
-    <!-- Pergunta 2 -->
-    <h2>2. Que nota merecem na disciplina de Redes?</h2>
-    <input type="number" id="nota" min="0" max="20" placeholder="0 - 20">
+  <div class="divider"></div>
 
-    <!-- Pergunta 3 -->
-    <h2>3. Já tiveram a password roubada?</h2>
-    <button onclick="resposta3('Sim')">Sim</button>
-    <button onclick="resposta3('Não')">Não</button>
+  <!-- Pergunta 2 -->
+  <div>
+    <p class="question-label">2. Que nota merecem na disciplina de Redes?</p>
+    <div class="nota-wrap">
+      <span class="lim">0</span>
+      <input type="range" min="0" max="20" value="10" step="1" id="nota-range" oninput="updateNota(this.value)">
+      <span class="lim">20</span>
+      <span class="nota-value" id="nota-val">10</span>
+    </div>
+    <div class="nota-stars" id="nota-stars"></div>
+  </div>
 
-    <br><br>
-    <button onclick="enviarQuiz()">Enviar respostas</button>
+  <div class="divider"></div>
 
-    <div class="result" id="resultado"></div>
+  <!-- Pergunta 3 -->
+  <div>
+    <p class="question-label">3. Já tiveram a password roubada?</p>
+    <div class="btn-group" id="q3-group">
+      <button class="opt-btn" onclick="selBtn('password', 'Sim', 'q3-group', this)">Sim</button>
+      <button class="opt-btn" onclick="selBtn('password', 'Acabei de ter', 'q3-group', this)">Acabei de ter</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <button class="submit-btn" onclick="enviar()">Enviar respostas</button>
+
+  <div class="result-card" id="result-card">
+    <p class="result-title">✅ Respostas enviadas</p>
+    <div class="result-row">
+      <span class="result-label">Gostam de Redes</span>
+      <span class="result-val" id="r1">—</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Nota</span>
+      <span class="result-val" id="r2">—</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Password roubada</span>
+      <span class="result-val" id="r3">—</span>
+    </div>
+  </div>
 </div>
 
 <script>
-let respostas = {
-    gosta: null,
-    nota: null,
-    password: null
-};
+  const respostas = { gosta: null, nota: 10, password: null };
 
-function resposta1(valor) {
-    respostas.gosta = valor;
-}
+  function selBtn(campo, valor, grupoId, el) {
+    respostas[campo] = valor;
+    document.querySelectorAll('#' + grupoId + ' .opt-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+  }
 
-function resposta3(valor) {
-    respostas.password = valor;
-}
+  function updateNota(v) {
+    respostas.nota = parseInt(v);
+    document.getElementById('nota-val').textContent = v;
+    const stars = Math.round(parseInt(v) / 4);
+    document.getElementById('nota-stars').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+  }
 
-function enviarQuiz() {
-    respostas.nota = document.getElementById("nota").value;
+  function enviar() {
+    const em_falta = [];
+    if (!respostas.gosta) em_falta.push('pergunta 1');
+    if (!respostas.password) em_falta.push('pergunta 3');
+    if (em_falta.length) {
+      alert('Por favor responde: ' + em_falta.join(', '));
+      return;
+    }
+    document.getElementById('r1').textContent = respostas.gosta;
+    document.getElementById('r2').textContent = respostas.nota + ' / 20';
+    document.getElementById('r3').textContent = respostas.password;
+    const card = document.getElementById('result-card');
+    card.classList.add('visible');
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
 
-    document.getElementById("resultado").innerHTML = `
-        <h3>Respostas enviadas:</h3>
-        <p><b>Gostam de Redes:</b> ${respostas.gosta}</p>
-        <p><b>Nota:</b> ${respostas.nota}</p>
-        <p><b>Password roubada:</b> ${respostas.password}</p>
-    `;
-}
+  updateNota(10);
 </script>
 
 </body>
