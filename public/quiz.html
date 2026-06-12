@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Quiz de Redes</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 500px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+button {
+    margin: 5px 5px 5px 0;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #1f71ea;
+    color: white;
+}
+
+button:hover {
+    background: #1558b0;
+}
+
+input {
+    padding: 8px;
+    width: 100%;
+    margin-top: 5px;
+    font-size: 16px;
+}
+.result {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Quiz - Redes de Computadores</h1>
+
+    <!-- Pergunta 1 -->
+    <h2>1. Gostam da disciplina de Redes?</h2>
+    <button onclick="resposta1('Sim')">Sim</button>
+    <button onclick="resposta1('Não')">Não</button>
+
+    <!-- Pergunta 2 -->
+    <h2>2. Que nota merecem na disciplina de Redes?</h2>
+    <input type="number" id="nota" min="0" max="20" placeholder="0 - 20">
+
+    <!-- Pergunta 3 -->
+    <h2>3. Já tiveram a password roubada?</h2>
+    <button onclick="resposta3('Sim')">Sim</button>
+    <button onclick="resposta3('Não')">Não</button>
+
+    <br><br>
+    <button onclick="enviarQuiz()">Enviar respostas</button>
+
+    <div class="result" id="resultado"></div>
+</div>
+
+<script>
+let respostas = {
+    gosta: null,
+    nota: null,
+    password: null
+};
+
+function resposta1(valor) {
+    respostas.gosta = valor;
+}
+
+function resposta3(valor) {
+    respostas.password = valor;
+}
+
+function enviarQuiz() {
+    respostas.nota = document.getElementById("nota").value;
+
+    document.getElementById("resultado").innerHTML = `
+        <h3>Respostas enviadas:</h3>
+        <p><b>Gostam de Redes:</b> ${respostas.gosta}</p>
+        <p><b>Nota:</b> ${respostas.nota}</p>
+        <p><b>Password roubada:</b> ${respostas.password}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

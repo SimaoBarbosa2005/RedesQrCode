@@ -10,12 +10,11 @@ Para que o express sirva os ficheiros corretamente, mantém esta organização:
 ├── package.json
 └── public/
     ├── index.html
-    └── dashboard.html
+    └── quiz.html
 
 2. Instalação
 Abre o terminal na pasta do projeto e executa os comandos abaixo para preparar o ambiente:
 
-bashCopy
 # Inicializa o projeto
 npm init -y
 
