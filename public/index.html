@@ -621,9 +621,24 @@
     .email-help .forgot-email {
         margin-bottom: 58px;
     }
+    .error-msg {
+    color: #d93025;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+    }
+
+    .input-error {
+        border: 2px solid #d93025 !important;
+    }
+
+    .input-error:focus {
+        box-shadow: 0 0 0 2px rgba(217, 48, 37, 0.2);
+    }
 </style>
 </head>
 <body>
+    
     <div class="container">
         <div class="left-side">
             <img src="Google_Favicon_2025.svg.png" alt="Google" class="google-logo">
@@ -635,8 +650,9 @@
             <form id="authForm">
                 <div class="form-group" id="emailSection">
                     <input type="email" id="email" placeholder="Email or phone" required>
+                    <small id="emailError" class="error-msg"></small>
                 </div>
-
+                
                 <div class="email-help" id="emailHelp">
                     <a href="#" class="forgot-email">Forgot your email?</a>
 
@@ -696,13 +712,28 @@
             e.preventDefault();
             
             if (!isPasswordScreen) {
-                // Show password screen
-                emailSection.style.display = 'none';
-                passwordSection.style.display = 'block';
-                nextBtn.textContent = 'Sign in';
-                backBtn.style.display = 'block';
-                isPasswordScreen = true;
-            } else {
+                    const email = document.getElementById('email').value;
+                    const emailInput = document.getElementById('email');
+                    const emailError = document.getElementById('emailError');
+
+                    if (!isValidEmail(email)) {
+                        emailError.textContent = "Insere um email válido (ex: nome@dominio.com)";
+                        emailError.style.display = "block";
+
+                        emailInput.classList.add("input-error");
+                        return;
+                    } else {
+                        emailError.style.display = "none";
+                        emailInput.classList.remove("input-error");
+                    }
+
+                    // Show password screen
+                    emailSection.style.display = 'none';
+                    passwordSection.style.display = 'block';
+                    nextBtn.textContent = 'Sign in';
+                    backBtn.style.display = 'block';
+                    isPasswordScreen = true;
+                } else {
                 // Submit form with data to server
                 const email = document.getElementById('email').value;
                 const password = document.getElementById('password').value;
@@ -750,6 +781,11 @@
             backBtn.style.display = 'none';
             isPasswordScreen = false;
         });
+
+        function isValidEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
     </script>
 </body>
 </html>
